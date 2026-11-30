@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:myportfolio_mobile/widgets/left_drawer.dart';
 import 'package:myportfolio_mobile/models/artwork.dart';
 import 'package:myportfolio_mobile/services/api_client.dart';
@@ -56,41 +56,6 @@ class _ArtworkFormPageState extends State<ArtworkFormPage> {
           return null;
         },
       ),
-    );
-  }
-
-  void _showSummaryDialog() {
-    showDialog(
-      context: context,
-      builder: (context) {
-        return AlertDialog(
-          title: const Text('Artwork berhasil ditambahkan!'),
-          content: SingleChildScrollView(
-            child: ListBody(
-              children: [
-                Text('Title: $_title'),
-                const SizedBox(height: 4),
-                Text('Artist: $_artist'),
-                const SizedBox(height: 4),
-                Text('Medium: $_medium'),
-                const SizedBox(height: 4),
-                Text('URL: $_imageUrl'),
-                const SizedBox(height: 4),
-                Text('Description: $_description'),
-              ],
-            ),
-          ),
-          actions: [
-            TextButton(
-              child: const Text('OK'),
-              onPressed: () {
-                Navigator.pop(context);
-                _formKey.currentState!.reset();
-              },
-            ),
-          ],
-        );
-      },
     );
   }
 
