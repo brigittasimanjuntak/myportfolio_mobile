@@ -8,14 +8,8 @@ on:
 
 jobs:
   build:
-    uses: VeryGoodOpenSource/very_good_workflows/.github/workflows/flutter_package.yml@v1
-    with:
-      flutter_version: "3.50.1"
-
-  build_apk:
-    name: Build Release APK
+    name: Build, Analyze, and Release APK
     runs-on: ubuntu-latest
-    needs: build
     steps:
       - name: Checkout repository
         uses: actions/checkout@v3
@@ -30,6 +24,7 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
+          flutter-version: '3.50.1' # Sesuaikan dengan versi kamu
 
       - name: Install dependencies
         run: flutter pub get
