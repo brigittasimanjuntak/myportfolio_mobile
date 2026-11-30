@@ -163,49 +163,77 @@ class _ArtworkFormPageState extends State<ArtworkFormPage> {
                       ),
                     ),
                     onPressed: () async {
-                      if (_formKey.currentState!.validate()) {
-                        // 1. Cek login
-                        final isLoggedIn = await ensureLoggedIn(context);
-                        if (!isLoggedIn) return;
+                      // 1. Validasi form dulu (jangan kirim kalau ada yang kosong)
+                      if (!_formKey.currentState!.validate()) return;
 
-                        // 2. Ambil Token
-                        final token = context.read<AuthState>().token;
-                        if (token == null) return;
+                      // 2. Cek apakah user udah login (lempar ke halaman Login kalau belum)
+                      final isLoggedIn = await ensureLoggedIn(context);
+                      if (!isLoggedIn) return;
 
-                        // 3. Bikin Object Artwork
-                        final newArtwork = Artwork(
-                          title: _title,
-                          description: _description,
-                          artist: _artist,
-                          medium: _medium,
-                          imageUrl: _imageUrl,
+                      // 3. Ambil token dari AuthState
+                      final token = context.read<AuthState>().token;
+                      if (token == null) return;
+
+
+                      final newArtwork = Artwork(
+                        title: _title,
+                        description: _description,
+                        artist: _artist,
+                        medium: _medium,
+                        imageUrl: _imageUrl,
+                      );
+
+                      // 5. Tembak API
+                      try {
+                        await context.read<ApiClient>().createArtwork(newArtwork, token: token);
+                        
+                        // SUKSES
+                        if (!context.mounted) return;
+                        showDialog(
+                          context: context,
+                          builder: (ctx) => AlertDialog(
+                            title: const Text('Sukses!'),
+                            content: Text('Artwork "${newArtwork.title}" berhasil disimpan!'),
+                            actions: [
+                              TextButton(
+                                onPressed: () {
+                                  Navigator.pop(ctx); // Tutup dialog
+                                  Navigator.pop(context); // Balik ke halaman sebelumnya (Menu/Gallery)
+                                },
+                                child: const Text('OK'),
+                              )
+                            ],
+                          ),
                         );
 
-                        // 4. Tembak API
-                        try {
-                          await context.read<ApiClient>().createArtwork(newArtwork, token: token);
-                          
-                          if (!context.mounted) return;
-                          showDialog(
-                            context: context,
-                            builder: (ctx) => AlertDialog(
-                              title: const Text('Sukses!'),
-                              content: Text('Artwork "${newArtwork.title}" berhasil disimpan ke database Django!'),
-                              actions: [
-                                TextButton(
-                                  onPressed: () {
-                                    Navigator.pop(ctx); // Tutup dialog
-                                    Navigator.pop(context); // Balik ke menu
-                                  },
-                                  child: const Text('OK'),
-                                )
-                              ],
+                      } on ApiException catch (e) {
+                        // GAGAL
+                        if (!context.mounted) return;
+                        if (e.statusCode == 401) {
+                          // Paksa Logout!
+                          context.read<AuthState>().logout(); 
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text('Sesi kamu sudah habis. Silakan login ulang.'),
+                              backgroundColor: Colors.red,
                             ),
                           );
-                        } on ApiException catch (e) {
-                          if (!context.mounted) return;
-                          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Error: ${e.message}')));
+                          
+                          // Tendang user balik ke halaman awal
+                          Navigator.pop(context); 
+                        } else {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text('Gagal menyimpan: ${e.message}'),
+                              backgroundColor: Colors.orange,
+                            ),
+                          );
                         }
+                      } catch (e) {
+                        if (!context.mounted) return;
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(content: Text('Terjadi kesalahan jaringan: $e')),
+                        );
                       }
                     },
                     child: const Text("Save", style: TextStyle(fontSize: 16)),

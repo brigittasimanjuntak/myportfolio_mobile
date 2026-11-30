@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:myportfolio_mobile/models/artwork.dart';
 import 'package:myportfolio_mobile/services/api_client.dart';
 import 'package:myportfolio_mobile/widgets/left_drawer.dart';
+import 'package:myportfolio_mobile/widgets/auth_guard.dart';
+import 'package:myportfolio_mobile/services/auth_state.dart';
+import 'package:myportfolio_mobile/screens/artwork_detail_screen.dart';
 import 'package:provider/provider.dart';
 
 class GalleryPage extends StatefulWidget {
@@ -50,13 +53,24 @@ class _GalleryPageState extends State<GalleryPage> {
               itemBuilder: (context, index) {
                 final art = artworks[index];
                 return Card(
-                  margin: const EdgeInsets.all(8),
-                  child: ListTile(
-                    leading: art.imageUrl.isNotEmpty 
-                        ? Image.network(art.imageUrl, width: 50, height: 50, fit: BoxFit.cover)
-                        : const Icon(Icons.image),
-                    title: Text(art.title),
-                    subtitle: Text('by ${art.artist} • ${art.medium}'),
+                  margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  child: InkWell(
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => ArtworkDetailScreen(artwork: art),
+                        ),
+                      );
+                    },
+                    child: ListTile(
+                      leading: art.imageUrl.isNotEmpty
+                          ? Image.network(art.imageUrl, width: 50, height: 50, fit: BoxFit.cover)
+                          : const Icon(Icons.image),
+                      title: Text(art.title),
+                      subtitle: Text('by ${art.artist} • ${art.medium}'),
+                      trailing: const Icon(Icons.chevron_right),
+                    ),
                   ),
                 );
               },

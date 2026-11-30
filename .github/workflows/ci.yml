@@ -1,4 +1,4 @@
-name: Flutter CI
+name: MyPortfolio CI/CD
 
 on:
   push:
@@ -8,24 +8,40 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    uses: VeryGoodOpenSource/very_good_workflows/.github/workflows/flutter_package.yml@v1
+    with:
+      flutter_version: "3.50.1"
 
+  build_apk:
+    name: Build Release APK
+    runs-on: ubuntu-latest
+    needs: build # Jalan setelah test 'build' sukses
     steps:
-    - uses: actions/checkout@v3
-    
-    - name: Set up Flutter
-      uses: subosito/flutter-action@v2
-      with:
-        channel: 'stable'
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Set up Java
+        uses: actions/setup-java@v3
+        with:
+          distribution: 'zulu'
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+
+      - name: Install dependencies
+        run: flutter pub get
         
-    - name: Install dependencies
-      run: flutter pub get
-      
-    - name: Run Code Generation (json_serializable)
-      run: dart run build_runner build --delete-conflicting-outputs
-      
-    - name: Analyze project source
-      run: flutter analyze
-      
-    - name: Run tests
-      run: flutter test
+      - name: Run Build Runner
+        run: dart run build_runner build --delete-conflicting-outputs
+
+      - name: Build APK
+        run: flutter build apk --release
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: app-release-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
