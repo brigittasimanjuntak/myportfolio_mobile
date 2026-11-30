@@ -21,21 +21,38 @@ class LeftDrawer extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
-                Text('My Portfolio', style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold, color: Colors.white)),
+                Text(
+                  'My Portfolio',
+                  style: TextStyle(
+                    fontSize: 28,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                  ),
+                ),
                 SizedBox(height: 8),
-                Text('Explore my creative space!', style: TextStyle(fontSize: 14, color: Colors.white70)),
+                Text(
+                  'Explore my creative space!',
+                  style: TextStyle(fontSize: 14, color: Colors.white70),
+                ),
               ],
             ),
           ),
           ListTile(
             leading: const Icon(Icons.home_outlined),
             title: const Text('Home'),
-            onTap: () => Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context) => MyHomePage()), (route) => false),
+            onTap: () => Navigator.pushAndRemoveUntil(
+              context,
+              MaterialPageRoute(builder: (context) => MyHomePage()),
+              (route) => false,
+            ),
           ),
           ListTile(
             leading: const Icon(Icons.brush_outlined),
             title: const Text('Art Gallery'),
-            onTap: () => Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => const GalleryPage())),
+            onTap: () => Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(builder: (context) => const GalleryPage()),
+            ),
           ),
           ListTile(
             leading: const Icon(Icons.add_photo_alternate_outlined),
@@ -43,7 +60,12 @@ class LeftDrawer extends StatelessWidget {
             onTap: () async {
               final ok = await ensureLoggedIn(context);
               if (ok && context.mounted) {
-                Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => const ArtworkFormPage()));
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const ArtworkFormPage(),
+                  ),
+                );
               }
             },
           ),
@@ -51,7 +73,10 @@ class LeftDrawer extends StatelessWidget {
           if (!isLoggedIn)
             ListTile(
               leading: const Icon(Icons.login, color: Colors.blue),
-              title: const Text('Login (Admin)', style: TextStyle(color: Colors.blue)),
+              title: const Text(
+                'Login (Admin)',
+                style: TextStyle(color: Colors.blue),
+              ),
               onTap: () async {
                 Navigator.pop(context);
                 await ensureLoggedIn(context);
@@ -64,7 +89,9 @@ class LeftDrawer extends StatelessWidget {
               onTap: () {
                 context.read<AuthState>().logout();
                 Navigator.pop(context);
-                ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Berhasil Logout!')));
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Berhasil Logout!')),
+                );
               },
             ),
         ],

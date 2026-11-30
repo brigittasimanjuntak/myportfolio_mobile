@@ -7,28 +7,31 @@ import 'package:myportfolio_mobile/widgets/artwork_card.dart';
 class MyHomePage extends StatelessWidget {
   MyHomePage({super.key});
 
-  final String npm = "2506601855"; 
-  final String nama = "Brigitta"; 
-  final String kelas = "PBP B"; 
+  final String npm = "2506601855";
+  final String nama = "Brigitta";
+  final String kelas = "PBP B";
 
-  final Color panPink = const Color(0xFFFF218D); 
+  final Color panPink = const Color(0xFFFF218D);
   final Color panYellow = const Color(0xFFFFD800);
   final Color panBlue = const Color(0xFF1B8DFF);
 
-
   final List<ItemHomepage> items = [
-    ItemHomepage("Art Gallery!", Icons.brush_rounded, const Color(0xFFFF218D)), 
-    ItemHomepage("Add Artwork!", Icons.add_photo_alternate_rounded, const Color(0xFFFFD800)), 
-    ItemHomepage("Logout!", Icons.logout_rounded, const Color(0xFF1BB3FF)), 
+    ItemHomepage("Art Gallery!", Icons.brush_rounded, const Color(0xFFFF218D)),
+    ItemHomepage(
+      "Add Artwork!",
+      Icons.add_photo_alternate_rounded,
+      const Color(0xFFFFD800),
+    ),
+    ItemHomepage("Logout!", Icons.logout_rounded, const Color(0xFF1BB3FF)),
   ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8F9FA), 
+      backgroundColor: const Color(0xFFF8F9FA),
       appBar: AppBar(
         elevation: 0,
-        backgroundColor: const Color(0xFF1C1917), 
+        backgroundColor: const Color(0xFF1C1917),
         title: const Text(
           'MyPortfolio',
           style: TextStyle(
@@ -49,13 +52,28 @@ class MyHomePage extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
-                InfoCard(title: 'NPM', content: npm, icon: Icons.badge_rounded, iconColor: panPink),
-                InfoCard(title: 'Name', content: nama, icon: Icons.person_rounded, iconColor: panYellow),
-                InfoCard(title: 'Class', content: kelas, icon: Icons.school_rounded, iconColor: panBlue),
+                InfoCard(
+                  title: 'NPM',
+                  content: npm,
+                  icon: Icons.badge_rounded,
+                  iconColor: panPink,
+                ),
+                InfoCard(
+                  title: 'Name',
+                  content: nama,
+                  icon: Icons.person_rounded,
+                  iconColor: panYellow,
+                ),
+                InfoCard(
+                  title: 'Class',
+                  content: kelas,
+                  icon: Icons.school_rounded,
+                  iconColor: panBlue,
+                ),
               ],
             ),
             const SizedBox(height: 30.0),
-            
+
             // Area Grid Menu
             Expanded(
               child: Center(
@@ -101,11 +119,11 @@ class InfoCard extends StatelessWidget {
   final Color iconColor;
 
   const InfoCard({
-    super.key, 
-    required this.title, 
-    required this.content, 
+    super.key,
+    required this.title,
+    required this.content,
     required this.icon,
-    required this.iconColor
+    required this.iconColor,
   });
 
   @override
@@ -124,7 +142,11 @@ class InfoCard extends StatelessWidget {
             const SizedBox(height: 8.0),
             Text(
               title,
-              style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 12, color: Colors.grey),
+              style: const TextStyle(
+                fontWeight: FontWeight.w600,
+                fontSize: 12,
+                color: Colors.grey,
+              ),
             ),
             const SizedBox(height: 4.0),
             Text(
@@ -138,4 +160,3 @@ class InfoCard extends StatelessWidget {
     );
   }
 }
-

@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:http/http.dart' as http;
 import 'package:myportfolio_mobile/config.dart';
 import 'package:myportfolio_mobile/models/artwork.dart';
@@ -13,7 +14,7 @@ class ApiException implements Exception {
 
 class ApiClient {
   ApiClient({http.Client? client, this.baseUrl = apiBaseUrl})
-      : _client = client ?? http.Client();
+    : _client = client ?? http.Client();
 
   final http.Client _client;
   final String baseUrl;
@@ -29,7 +30,9 @@ class ApiClient {
     _ensureSuccess(response);
 
     final decoded = jsonDecode(response.body) as List<dynamic>;
-    return decoded.map((item) => Artwork.fromJson(item as Map<String, dynamic>)).toList();
+    return decoded
+        .map((item) => Artwork.fromJson(item as Map<String, dynamic>))
+        .toList();
   }
 
   // 2. Login dapet Token
@@ -54,7 +57,10 @@ class ApiClient {
   }
 
   // 4. Tambah Artwork Baru (Butuh Token)
-  Future<Artwork> createArtwork(Artwork artwork, {required String token}) async {
+  Future<Artwork> createArtwork(
+    Artwork artwork, {
+    required String token,
+  }) async {
     final response = await _client.post(
       _uri('/api/v1/creativespaces/'),
       headers: {

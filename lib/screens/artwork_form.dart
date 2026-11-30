@@ -15,15 +15,20 @@ class ArtworkFormPage extends StatefulWidget {
 
 class _ArtworkFormPageState extends State<ArtworkFormPage> {
   final _formKey = GlobalKey<FormState>();
-  
+
   String _title = "";
   String _artist = "";
-  String _medium = "digital-art"; 
+  String _medium = "digital-art";
   String _imageUrl = "";
   String _description = "";
 
   final List<String> _mediums = [
-    'digital-art', 'traditional', 'sketch', '3d-model', 'photography', 'other',
+    'digital-art',
+    'traditional',
+    'sketch',
+    '3d-model',
+    'photography',
+    'other',
   ];
 
   // UI II A
@@ -117,20 +122,26 @@ class _ArtworkFormPageState extends State<ArtworkFormPage> {
                 hint: "Artist Name",
                 onChanged: (val) => setState(() => _artist = val),
               ),
-              
+
               // Dropdown Medium
               Padding(
                 padding: const EdgeInsets.all(8.0),
                 child: DropdownButtonFormField<String>(
                   decoration: InputDecoration(
                     labelText: "Art Medium",
-                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(8.0)),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(8.0),
+                    ),
                   ),
                   initialValue: _medium,
-                  items: _mediums.map((medium) => DropdownMenuItem(
-                    value: medium,
-                    child: Text(medium),
-                  )).toList(),
+                  items: _mediums
+                      .map(
+                        (medium) => DropdownMenuItem(
+                          value: medium,
+                          child: Text(medium),
+                        ),
+                      )
+                      .toList(),
                   onChanged: (val) => setState(() => _medium = val!),
                 ),
               ),
@@ -139,7 +150,7 @@ class _ArtworkFormPageState extends State<ArtworkFormPage> {
                 label: "URL",
                 hint: "https://i.imgur.com/...",
                 onChanged: (val) => setState(() => _imageUrl = val),
-                isRequired: true, 
+                isRequired: true,
               ),
               _buildTextInput(
                 label: "Description",
@@ -156,10 +167,15 @@ class _ArtworkFormPageState extends State<ArtworkFormPage> {
                   padding: const EdgeInsets.all(12.0),
                   child: ElevatedButton(
                     style: ButtonStyle(
-                      backgroundColor: WidgetStateProperty.all(const Color(0xFFFF218D)),
+                      backgroundColor: WidgetStateProperty.all(
+                        const Color(0xFFFF218D),
+                      ),
                       foregroundColor: WidgetStateProperty.all(Colors.white),
                       padding: WidgetStateProperty.all(
-                        const EdgeInsets.symmetric(horizontal: 40, vertical: 12)
+                        const EdgeInsets.symmetric(
+                          horizontal: 40,
+                          vertical: 12,
+                        ),
                       ),
                     ),
                     onPressed: () async {
@@ -174,7 +190,6 @@ class _ArtworkFormPageState extends State<ArtworkFormPage> {
                       final token = context.read<AuthState>().token;
                       if (token == null) return;
 
-
                       final newArtwork = Artwork(
                         title: _title,
                         description: _description,
@@ -185,15 +200,20 @@ class _ArtworkFormPageState extends State<ArtworkFormPage> {
 
                       // 5. Tembak API
                       try {
-                        await context.read<ApiClient>().createArtwork(newArtwork, token: token);
-                        
+                        await context.read<ApiClient>().createArtwork(
+                          newArtwork,
+                          token: token,
+                        );
+
                         // SUKSES
                         if (!context.mounted) return;
                         showDialog(
                           context: context,
                           builder: (ctx) => AlertDialog(
                             title: const Text('Sukses!'),
-                            content: Text('Artwork "${newArtwork.title}" berhasil disimpan!'),
+                            content: Text(
+                              'Artwork "${newArtwork.title}" berhasil disimpan!',
+                            ),
                             actions: [
                               TextButton(
                                 onPressed: () {
@@ -201,26 +221,27 @@ class _ArtworkFormPageState extends State<ArtworkFormPage> {
                                   Navigator.pop(context); // Balik ke halaman sebelumnya (Menu/Gallery)
                                 },
                                 child: const Text('OK'),
-                              )
+                              ),
                             ],
                           ),
                         );
-
                       } on ApiException catch (e) {
                         // GAGAL
                         if (!context.mounted) return;
                         if (e.statusCode == 401) {
                           // Paksa Logout!
-                          context.read<AuthState>().logout(); 
+                          context.read<AuthState>().logout();
                           ScaffoldMessenger.of(context).showSnackBar(
                             const SnackBar(
-                              content: Text('Sesi kamu sudah habis. Silakan login ulang.'),
+                              content: Text(
+                                'Sesi kamu sudah habis. Silakan login ulang.',
+                              ),
                               backgroundColor: Colors.red,
                             ),
                           );
-                          
+
                           // Tendang user balik ke halaman awal
-                          Navigator.pop(context); 
+                          Navigator.pop(context);
                         } else {
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
@@ -232,7 +253,9 @@ class _ArtworkFormPageState extends State<ArtworkFormPage> {
                       } catch (e) {
                         if (!context.mounted) return;
                         ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text('Terjadi kesalahan jaringan: $e')),
+                          SnackBar(
+                            content: Text('Terjadi kesalahan jaringan: $e'),
+                          ),
                         );
                       }
                     },

@@ -38,7 +38,7 @@ class ArtworkCard extends StatelessWidget {
               ),
             );
 
-          // 2. Fitur Navigasi 
+          // 2. Fitur Navigasi
           if (item.name == "Add Artwork!") {
             Navigator.push(
               context,

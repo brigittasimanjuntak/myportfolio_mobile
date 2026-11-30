@@ -13,16 +13,17 @@ class Artwork {
     this.id,
   });
 
-  factory Artwork.fromJson(Map<String, dynamic> json) => _$ArtworkFromJson(json);
+  factory Artwork.fromJson(Map<String, dynamic> json) =>
+      _$ArtworkFromJson(json);
 
   @JsonKey(includeToJson: false)
   final String? id;
-  
+
   final String title;
   final String description;
   final String artist;
   final String medium;
-  
+
   @JsonKey(defaultValue: '')
   final String imageUrl;
 

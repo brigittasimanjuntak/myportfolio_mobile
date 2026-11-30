@@ -53,19 +53,28 @@ class _GalleryPageState extends State<GalleryPage> {
               itemBuilder: (context, index) {
                 final art = artworks[index];
                 return Card(
-                  margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  margin: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 8,
+                  ),
                   child: InkWell(
                     onTap: () {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (context) => ArtworkDetailScreen(artwork: art),
+                          builder: (context) =>
+                              ArtworkDetailScreen(artwork: art),
                         ),
                       );
                     },
                     child: ListTile(
                       leading: art.imageUrl.isNotEmpty
-                          ? Image.network(art.imageUrl, width: 50, height: 50, fit: BoxFit.cover)
+                          ? Image.network(
+                              art.imageUrl,
+                              width: 50,
+                              height: 50,
+                              fit: BoxFit.cover,
+                            )
                           : const Icon(Icons.image),
                       title: Text(art.title),
                       subtitle: Text('by ${art.artist} • ${art.medium}'),

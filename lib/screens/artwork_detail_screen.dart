@@ -52,10 +52,15 @@ class ArtworkDetailScreen extends StatelessWidget {
               style: const TextStyle(fontSize: 16, color: Colors.grey),
             ),
             const Divider(height: 32),
-            const Text('Description:', style: TextStyle(fontWeight: FontWeight.bold)),
+            const Text(
+              'Description:',
+              style: TextStyle(fontWeight: FontWeight.bold),
+            ),
             const SizedBox(height: 8),
             Text(
-              artwork.description.isNotEmpty ? artwork.description : 'Tidak ada deskripsi.',
+              artwork.description.isNotEmpty
+                  ? artwork.description
+                  : 'Tidak ada deskripsi.',
               style: const TextStyle(fontSize: 16),
             ),
           ],
